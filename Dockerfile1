@@ -1,0 +1,10 @@
+FROM debian:12.7
+
+EXPOSE 8118 9050
+
+RUN apt-get update && apt-get install -y privoxy tor runit tini
+
+COPY service /usr/local/service/
+
+ENTRYPOINT ["tini", "--"]
+CMD ["runsvdir", "/usr/local/service"]
